@@ -3,5 +3,5 @@
 Tables of Content
 * [Rules](./rules/index.md)
 * TextEditor/IDE Integration
-	* [IntelliJ IDEA, RubyMine, WebStorm, PhpStorm, PyCharm](./integration/idea.md)
+	* [IntelliJ IDEA, RubyMine, WebStorm, PhpStorm, PyCharm](./Integration-with-IntelliJ-IDEA)
 
