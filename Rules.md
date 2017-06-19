@@ -12,7 +12,7 @@
 
 ## Table of contents
 
-1. [Attribute Quotes](#attribute-quotes)
+1. [Attribute Quotes](#attribute-quotes) _[changed in 4.x]_
 1. [BEM Depth](#bem-depth)
 1. [Border Zero](#border-zero)
 1. [Brace Style](#brace-style)
@@ -26,22 +26,22 @@
 1. [Final Newline](#final-newline)
 1. [Force Attribute Nesting](#force-attribute-nesting)
 1. [Force Element Nesting](#force-element-nesting)
-1. [Force Pseudo Nesting](#force-pseudo-nesting)
+1. [Force Pseudo Nesting](#force-pseudo-nesting) _[changed in 4.x]_
 1. [Function Name Format](#function-name-format)
-1. [Hex Length](#hex-length)
-1. [Hex Notation](#hex-notation)
+1. [Hex Length](#hex-length) _[changed in 4.x]_
+1. [Hex Notation](#hex-notation) _[changed in 4.x]_
 1. [ID Name Format](#id-name-format)
 1. [Indentation](#indentation)
-1. [Leading Zero](#leading-zero)
+1. [Leading Zero](#leading-zero) _[changed in 4.x]_
 1. [Max File Line Count](#max-file-line-count)
-1. [Max Line Length](#max-line-length)
+1. [Max Line Length](#max-line-length) _[changed in 4.x]_
 1. [Mixin Name Format](#mixin-name-format)
 1. [Nesting Depth](#nesting-depth)
 1. [No Attribute Selectors](#no-attribute-selectors)
 1. [No Color Hex](#no-color-hex)
 1. [No Color Keyword](#no-color-keywords)
 1. [No Color Literals](#no-color-literals)
-1. [No Combinators](#no-combinators)
+1. [No Combinators](#no-combinators) _[changed in 4.x]_
 1. [No CSS Comments](#no-css-comments)
 1. [No Debug](#no-debug)
 1. [No Disallowed Properties](#no-disallowed-properties)
@@ -68,7 +68,7 @@
 1. [Property Sort Order](#property-sort-order)
 1. [Property Units](#property-units)
 1. [Pseudo-element](#pseudo-element)
-1. [Quotes](#quotes)
+1. [Quotes](#quotes) _[changed in 4.x]_
 1. [Shorthand Values](#shorthand-values)
 1. [Single Line Per Selector](#single-line-per-selector)
 1. [Space After Bang](#space-after-bang)
@@ -80,7 +80,7 @@
 1. [Space Before Colon](#space-before-colon)
 1. [Space Between Parens](#space-between-parens)
 1. [Trailing Semicolon](#trailing-semicolon)
-1. [URL Quotes](#url-quotes)
+1. [URL Quotes](#url-quotes) _[changed in 4.x]_
 1. [Variable For Property](#variable-for-property)
 1. [Variable Name Format](#variable-name-format)
 1. [Zero Unit](#zero-unit)
@@ -91,16 +91,19 @@
 
 [↑ rules list](#table-of-contents)
 
-Use single quotes in attribute values.  
+Use double quotes in attribute values. 
 
-_sass-lint rule - [`attribute-quotes`](https://github.com/sasstools/sass-lint/blob/master/docs/rules/attribute-quotes.md)_
+_sass-lint rule - [`attribute-quotes`](https://github.com/sasstools/sass-lint/blob/master/docs/rules/attribute-quotes.md)_  
+
+**In version 4.x - rule was changed**  
+Reasons of changing - see [Quotes rule](#quotes) description
 
 ```scss
 // ✓ ok
 // --------------------------------
 
 span {
-	&[lang='pt'] {  
+	&[lang="pt"] {  
 		color: green;
 	}
 }
@@ -220,7 +223,7 @@ _sass-lint rule - [`brace-style`](https://github.com/sasstools/sass-lint/blob/ma
 // --------------------------------
 
 .foo {
-	content: 'foo';
+	content: "foo";
 }
 
 // ✗ avoid
@@ -228,14 +231,14 @@ _sass-lint rule - [`brace-style`](https://github.com/sasstools/sass-lint/blob/ma
 
 .foo
 {
-	content: 'foo';
+	content: "foo";
 }
 
 // ✓ ok
 // --------------------------------
 
 @if ($foo) {
-	$bar: 'bar';
+	$bar: "bar";
 } @else {
 	$bar: false;
 }
@@ -244,7 +247,7 @@ _sass-lint rule - [`brace-style`](https://github.com/sasstools/sass-lint/blob/ma
 // --------------------------------
 
 @if ($foo) {
-	$bar: 'bar';
+	$bar: "bar";
 }
 @else {
 	$bar: false;
@@ -253,9 +256,9 @@ _sass-lint rule - [`brace-style`](https://github.com/sasstools/sass-lint/blob/ma
 // ✗ avoid single line
 // --------------------------------
 
-.foo { content: 'foo'; }
+.foo { content: "foo"; }
 
-@if ($foo) { $bar: 'foo'; }
+@if ($foo) { $bar: "foo"; }
 @else { $bar: false; }
 
 ```
@@ -296,7 +299,7 @@ _sass-lint rule - [`class-name-format`](https://github.com/sasstools/sass-lint/b
 // --------------------------------
 
 .HYPHENATED-UPPERCASE {
-	content: '';
+	content: "";
 }
 
 .camelCase {
@@ -320,14 +323,14 @@ _sass-lint rule - [`clean-import-paths`](https://github.com/sasstools/sass-lint/
 // ✓ ok
 // --------------------------------
 
-@import 'private';
-@import '_variables/colors';
+@import "private";
+@import "_variables/colors";
 
 // ✗ avoid
 // --------------------------------
 
-@import '_private';
-@import 'variables/colors.scss';
+@import "_private";
+@import "variables/colors.scss";
 
 ```
 
@@ -347,22 +350,34 @@ _sass-lint rule - [`declarations-before-nesting`](https://github.com/sasstools/s
 // --------------------------------
 
 .parent-block {
-	content: 'baz';
+	position: relative;
+	z-index: 10;
+	border-radius: $radius;
 
 	&__inner-element {
-		content: 'qux';
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;		
 	}
 }
 
 // ✗ avoid
 // --------------------------------
 
-.parent-block  {
+.parent-block {
 	&__inner-element {
-		content: 'qux';
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;		
 	}
-  
-	content: 'baz';
+	
+	position: relative;
+	z-index: 10;
+	border-radius: $radius;
 }
 
 ```
@@ -421,14 +436,14 @@ _sass-lint rule - [`empty-line-between-blocks`](https://github.com/sasstools/sas
 // --------------------------------
 
 .foo {
-	content: 'foo';
+	content: "foo";
 
 	.bar {
-		content: 'bar';
+		content: "bar";
 
 		// Waldo
 		&--baz {
-			content: 'baz';
+			content: "baz";
 		}
 	}
 }
@@ -437,12 +452,12 @@ _sass-lint rule - [`empty-line-between-blocks`](https://github.com/sasstools/sas
 // --------------------------------
 
 .foo {
-	content: 'foo';
+	content: "foo";
 	.bar {
-		content: 'bar';
+		content: "bar";
 		// Waldo
 		&--baz {
-			content: 'baz';
+			content: "baz";
 		}
 	}
 }
@@ -450,9 +465,9 @@ _sass-lint rule - [`empty-line-between-blocks`](https://github.com/sasstools/sas
 // ✗ not allow-single-line-rulesets
 // --------------------------------
 
-.foo { content: 'foo'; }
-.bar { content: 'bar'; }
-.baz { content: 'baz'; }
+.foo { content: "foo"; }
+.bar { content: "bar"; }
+.baz { content: "baz"; }
 
 ```
 
@@ -474,14 +489,14 @@ _sass-lint rule - [`extends-before-declarations`](https://github.com/sasstools/s
 .foo {
 	@extend %bar;
 
-	content: 'baz';
+	content: "baz";
 }
 
 // ✗ avoid
 // --------------------------------
 
 .foo {
-	content: 'baz';
+	content: "baz";
 
 	@extend %bar;
 }
@@ -534,7 +549,7 @@ _sass-lint rule - [`final-newline`](https://github.com/sasstools/sass-lint/blob/
 // --------------------------------
 
 .foo {
-	content: 'bar';
+	content: "bar";
 }
 // Newline under this comment at end of file
 ```
@@ -545,7 +560,7 @@ _sass-lint rule - [`final-newline`](https://github.com/sasstools/sass-lint/blob/
 // --------------------------------
 
 .foo {
-	content: 'bar';
+	content: "bar";
 } // No newline at end of file
 ```
 
@@ -565,18 +580,18 @@ _sass-lint rule - [`force-attribute-nesting`](https://github.com/sasstools/sass-
 // --------------------------------
 
 input {
-	&[type='submit'] {
+	&[type="submit"] {
 		font-weight: bold;
 	}
 
-	&[type='reset'] {
+	&[type="reset"] {
 		font-size: 2rem;
 	}
 }
 
 .form {
 	&__input {
-		&[type='text'] {
+		&[type="text"] {
 			padding: 0;
 		}
 	}
@@ -585,16 +600,16 @@ input {
 // ✗ avoid
 // --------------------------------
 
-input[type='submit'] {
+input[type="submit"] {
 	font-weight: bold;
 }
 
-input[type='reset'] {
+input[type="reset"] {
 	font-size: 2rem;
 }
 
 .form {
-	&__input[type='text'] {
+	&__input[type="text"] {
 		padding: 0;
 	}
 }
@@ -618,7 +633,7 @@ _sass-lint rule - [`force-element-nesting`](https://github.com/sasstools/sass-li
 
 div {
 	p {
-		content: '';
+		content: "";
 	}
 }
 
@@ -631,15 +646,15 @@ div {
 .parent {
 	&__child {
 		h1 {
-			content: '';
+			content: "";
 		}
 	}
 }
 
 a {
-	&[target='_blank'] {
+	&[target="_blank"] {
 		span {
-			content: '';
+			content: "";
 		}
 	}
 }
@@ -649,12 +664,12 @@ a {
 // --------------------------------
 
 div p {
-	content: '';
+	content: "";
 }
 
 .parent {
 	&__child h1 {
-		content: '';
+		content: "";
 	}
 }
 
@@ -663,7 +678,7 @@ div p {
 }
 
 a[target="_blank"] span {
-	content: '';
+	content: "";
 }
 
 ```
@@ -672,11 +687,16 @@ a[target="_blank"] span {
 
 ### Force Pseudo Nesting
 
+Rule is disabled.
+
 [↑ rules list](#table-of-contents)
 
-Use nesting of pseudo elements/classes
-
 _sass-lint rule - [`force-pseudo-nesting`](https://github.com/sasstools/sass-lint/blob/master/docs/rules/force-pseudo-nesting.md)_
+
+**In version 4.x - the rule was changed from the error state to ignoring**  
+Reasons of changing:
+
+- In order not to contradict the rule [Nesting Depth](#nesting-depth)
 
 
 ```scss
@@ -687,24 +707,6 @@ p {
 	&:nth-of-type(2) {
 		margin: 0;
 	}
-}
-
-.parent {
-	.child {
-		p {
-			&::first-line {
-				font-size: 125%;
-			}
-		}
-	}
-}
-
-
-// ✗ avoid
-// --------------------------------
-
-p:nth-of-type(2) {
-	margin: 0;
 }
 
 .parent {
@@ -734,7 +736,7 @@ _sass-lint rule - [`function-name-format`](https://github.com/sasstools/sass-lin
 // --------------------------------
 
 @function hyphenated-lowercase() {
-	@return 'foo';
+	@return "foo";
 }
 
 @function _leading-underscore($x) {
@@ -742,7 +744,7 @@ _sass-lint rule - [`function-name-format`](https://github.com/sasstools/sass-lin
 }
 
 .foo {
-	content: hyphenated-lowercase('bar');
+	content: hyphenated-lowercase("bar");
 }
 
 
@@ -750,7 +752,7 @@ _sass-lint rule - [`function-name-format`](https://github.com/sasstools/sass-lin
 // --------------------------------
 
 @function HYPHENATED-UPPERCASE() {
-	@return 'foo';
+	@return "foo";
 }
 
 @function _camelCaseWithLeadingUnderscore($x) {
@@ -769,50 +771,20 @@ _sass-lint rule - [`function-name-format`](https://github.com/sasstools/sass-lin
 
 [↑ rules list](#table-of-contents)
 
-Use `short` length of hexadecimal values if it can be shortened.
+Rule is disabled.
 
 _sass-lint rule - [`hex-length`](https://github.com/sasstools/sass-lint/blob/master/docs/rules/hex-length.md)_
+
+**In version 4.x - the rule was changed from the error state to ignoring**  
+You can use any color recording method that suits you.
 
 
 ```scss
 // ✓ ok
 // --------------------------------
 
-$foo-color: #456;
 $bar-color: #ddd;
-$baz-color: #fff;
-
-.bar {
-	background: linear-gradient(top, $foo-color, $bar-color);
-}
-
-.baz {
-	color: $baz-color;
-}
-
-// ✗ avoid
-// --------------------------------
-
-$foo-color: #445566;
-$bar-color: #dddddd;
 $baz-color: #ffffff;
-
-.bar {
-	background: linear-gradient(top, $foo-color, $bar-color);
-}
-
-.baz {
-	color: $baz-color;
-}
-
-// ✓ the values cannot be shortened
-// --------------------------------
-
-$quz-color: #abcdef;
-
-.qux {
-	color: $quz-color;
-}
 
 ```
 
@@ -822,9 +794,12 @@ $quz-color: #abcdef;
 
 [↑ rules list](#table-of-contents)
 
-Use `lowercase` style for hexadecimal values.
+Rule is disabled.
 
 _sass-lint rule - [`hex-notation`](https://github.com/sasstools/sass-lint/blob/master/docs/rules/hex-notation.md)_
+
+**In version 4.x - the rule was changed from the error state to ignoring**  
+You can use any color recording method that suits you. 
 
 
 ```scss
@@ -832,15 +807,7 @@ _sass-lint rule - [`hex-notation`](https://github.com/sasstools/sass-lint/blob/m
 // --------------------------------
 
 $foo-color: #4a5a6b;
-$bar-color: #ddd;
-$baz-color: #abcdef;
-
-// ✗ avoid
-// --------------------------------
-
 $foo-color: #4A5A6B;
-$bar-color: #DDD;
-$baz-color: #ABCDEF;
 
 ```
 
@@ -890,9 +857,12 @@ html {
 
 [↑ rules list](#table-of-contents)
 
-Use `tab` for indentation, with size `4`.
+Rule is disabled.
 
 _sass-lint rule - [`leading-zero`](https://github.com/sasstools/sass-lint/blob/master/docs/rules/leading-zero.md)_
+
+**In version 4.x - the rule was changed from the error state to ignoring**  
+You can use any style that suits you.
 
 
 ```scss
@@ -902,9 +872,6 @@ _sass-lint rule - [`leading-zero`](https://github.com/sasstools/sass-lint/blob/m
 .foo {
 	font-size: .5em;
 }
-
-// ✗ avoid
-// --------------------------------
 
 .foo {
 	font-size: 0.5em;
@@ -918,7 +885,7 @@ _sass-lint rule - [`leading-zero`](https://github.com/sasstools/sass-lint/blob/m
 
 [↑ rules list](#table-of-contents)
 
-File's length doesn't exceed a `500` number of lines.
+File"s length doesn't exceed a `500` number of lines.
 
 _sass-lint rule - [`max-file-line-count`](https://github.com/sasstools/sass-lint/blob/master/docs/rules/max-file-line-count.md)_
 
@@ -928,9 +895,16 @@ _sass-lint rule - [`max-file-line-count`](https://github.com/sasstools/sass-lint
 
 [↑ rules list](#table-of-contents)
 
-Lines do not exceed a max length in `120` characters.
+Rule is disabled.
 
 _sass-lint rule - [`max-line-length`](https://github.com/sasstools/sass-lint/blob/master/docs/rules/max-line-length.md)_
+
+**In version 4.x - the rule was changed from the error state to ignoring**  
+Reasons of changing:
+
+- allowing to write long CSS gradients
+- allowing to insert `base64` code. but not recommended ;)
+
 
 
 ---
@@ -949,11 +923,11 @@ _sass-lint rule - [`mixin-name-format`](https://github.com/sasstools/sass-lint/b
 // --------------------------------
 
 @mixin hyphenated-lowercase() {
-	content: '';
+	content: "";
 }
 
 @mixin _leading-underscore() {
-	content: '';
+	content: "";
 }
 
 .foo {
@@ -964,11 +938,11 @@ _sass-lint rule - [`mixin-name-format`](https://github.com/sasstools/sass-lint/b
 // --------------------------------
 
 @mixin HYPHENATED-UPPERCASE() {
-	content: '';
+	content: "";
 }
 
 @mixin _camelCaseWithLeadingUnderscore() {
-	content: '';
+	content: "";
 }
 
 .foo {
@@ -995,21 +969,21 @@ _sass-lint rule - [`mixins-before-declarations`](https://github.com/sasstools/sa
 .foo {
 	@include bar();
 
-	content: 'foo';
+	content: "foo";
 	text-transform: uppercase;
 	color: $foo-color;
 	border-color: inherit;
 
 	@include breakpoint(500px) {
-		content: 'qux';
+		content: "qux";
 	}
 
 	@include mq(500px) {
-		content: 'qux';
+		content: "qux";
 	}
 
 	@include media($lg) {
-		content: 'qux';
+		content: "qux";
 	}
 
 	@include clearfix();
@@ -1019,7 +993,7 @@ _sass-lint rule - [`mixins-before-declarations`](https://github.com/sasstools/sa
 // --------------------------------
 
 .bar {
-	content: 'baz';
+	content: "baz";
 
 	@include baz();
 }
@@ -1210,59 +1184,37 @@ $color-white: #fff;
 
 [↑ rules list](#table-of-contents)
 
-Do not use of combinators.
+Combinators are allowed.
 
 _sass-lint rule - [`no-combinators`](https://github.com/sasstools/sass-lint/blob/master/docs/rules/no-combinators.md)_
+
+**In version 4.x - the rule was changed from the error state to ignoring**  
+Reasons of changing:
+
+- Combinators allow you to apply native methods and the behavior of markup for styling individual elements  
 
 ```scss
 // ✓ ok
 // --------------------------------
 
 .foo {
-	.bar {
-		content: 'qux';
+	&:hover > .bar {
+		content: "qux";
 	}
 }
 
 .block {
 	&__element {
-		.sub-block {
+		&:checked ~ .sub-block {
 			position: relative;
 		}
 	}
 }
 
-.block {
+.sub-block {
 	&__element {
-		span {
-			position: relative;
-		}
-	}
-}
-
-// ✗ avoid
-// --------------------------------
-
-.foo + .bar {
-	content: 'qux';
-}
-
-.foo ~ .bar {
-	content: 'qux';
-}
-
-.foo > .bar {
-	content: 'qux';
-}
-
-.foo .bar {
-	content: 'qux';
-}
-
-.block {
-	&__element {
-		> span {
-			position: relative;
+		&:focus + span {
+			content: "focusin";
 		}
 	}
 }
@@ -1327,7 +1279,7 @@ _sass-lint rule - [`no-debug`](https://github.com/sasstools/sass-lint/blob/maste
 // ✗ avoid
 // --------------------------------
 
-@debug 'foo';
+@debug "foo";
 
 ```
 
@@ -1444,7 +1396,7 @@ _sass-lint rule - [`no-empty-rulesets`](https://github.com/sasstools/sass-lint/b
 }
 
 .bar {
-	content: 'baz';
+	content: "baz";
 
 	.qux {
 		// position: relative
@@ -1459,7 +1411,7 @@ _sass-lint rule - [`no-empty-rulesets`](https://github.com/sasstools/sass-lint/b
 }
 
 .bar {
-  content: 'baz';
+  content: "baz";
 
   .qux {}
 }
@@ -1513,7 +1465,7 @@ _sass-lint rule - [`no-ids`](https://github.com/sasstools/sass-lint/blob/master/
 // --------------------------------
 
 #foo {
-	content: 'bar';
+	content: "bar";
 }
 
 ```
@@ -1534,7 +1486,7 @@ _sass-lint rule - [`no-important`](https://github.com/sasstools/sass-lint/blob/m
 // --------------------------------
 
 .foo {
-	content: 'bar' !important;
+	content: "bar" !important;
 }
 
 ```
@@ -1568,7 +1520,7 @@ $invalid-mixed-letters-long: #abcdef7;
 $invalid-mixed-letters-med: #abc4;
 $invalid-mixed-letters-short: #a1;
 
-// mustn't contain invalid characters
+// mustn"t contain invalid characters
 $invalid-character-map: (
 	invalid-characters-upper-letters: #GHIJKL,
 	invalid-characters-upper-letters-short: #GHI,
@@ -1587,7 +1539,7 @@ $invalid-character-map: (
 
 [↑ rules list](#table-of-contents)
 
-Selectors aren't repeated and that their properties are merged.
+Selectors aren"t repeated and that their properties are merged.
 
 - `whitelist` is empty
 
@@ -1623,7 +1575,7 @@ h3 {
 }
 
 .foo {
-	content: 'bar';
+	content: "bar";
 }
 
 //duplicate selector
@@ -1668,7 +1620,7 @@ h3 {
 
 [↑ rules list](#table-of-contents)
 
-correct spelling of CSS properties and prevent the use of unknown CSS properties.
+Correct spelling of CSS properties and prevent the use of unknown CSS properties.
 
 _sass-lint rule - [`no-misspelled-properties`](https://github.com/sasstools/sass-lint/blob/master/docs/rules/no-misspelled-properties.md)_
 
@@ -1785,6 +1737,8 @@ _sass-lint rule - [`no-trailing-zero`](https://github.com/sasstools/sass-lint/bl
 
 Keyword `all` cannot be used with the `transition` or `transition-property` property.
 
+> The value "**_all_**" can have an unpredictable result, which can affect properties that should not be animated. Also this value can affect the performance of your animations.
+
 _sass-lint rule - [`no-transition-all`](https://github.com/sasstools/sass-lint/blob/master/docs/rules/no-transition-all.md)_
 
 ```scss
@@ -1836,24 +1790,24 @@ body {
 // --------------------------------
 
 * {
-  content: 'foo';
+  content: "foo";
 }
 
 * [lang^=en] {
-  content: 'bar';
+  content: "bar";
 }
 
 *.warning {
-  content: 'baz';
+  content: "baz";
 }
 
 *#maincontent {
-  content: 'qux';
+  content: "qux";
 }
 
 *:before,
 *:after {
-  content: 'norf';
+  content: "norf";
 }
 
 ```
@@ -1865,7 +1819,7 @@ body {
 
 [↑ rules list](#table-of-contents)
 
-Trailing whitespace is not allowed.
+Domains are not used within urls.
 
 _sass-lint rule - [`no-url-domains`](https://github.com/sasstools/sass-lint/blob/master/docs/rules/no-url-domains.md)_
 
@@ -1875,30 +1829,30 @@ _sass-lint rule - [`no-url-domains`](https://github.com/sasstools/sass-lint/blob
 // --------------------------------
 
 .foo {
-	background-image: url('/img/bar.png');
+	background-image: url(""/img/bar.png"");
 }
 
 .bar {
-	background-image: url('img/bar.png');
+	background-image: url("img/bar.png");
 }
 
 .baz {
-	background-image: url('bar.png');
+	background-image: url("bar.png");
 }
 
 // ✗ avoid
 // --------------------------------
 
 .foo {
-	background-image: url('https://foo.com/img/bar.png');
+	background-image: url("https://foo.com/img/bar.png");
 }
 
 .bar {
-	background-image: url('http://foo.com/img/bar.png');
+	background-image: url("http://foo.com/img/bar.png");
 }
 
 .baz {
-	background-image: url('//foo.com/img/bar.png');
+	background-image: url(""//foo.com/img/bar.png"");
 }
 
 ```
@@ -1968,7 +1922,7 @@ input {
 }
 
 input {
-	&[type='number'] {
+	&[type="number"] {
 		&::-webkit-inner-spin-button,
 		&::-webkit-outer-spin-button {
 			height: auto;
@@ -1992,7 +1946,7 @@ _sass-lint rule - [`no-warn`](https://github.com/sasstools/sass-lint/blob/master
 // ✗ avoid
 // --------------------------------
 
-@warn 'foo';
+@warn "foo";
 
 ```
 
@@ -2059,7 +2013,8 @@ _sass-lint rule - [`placeholder-in-extend`](https://github.com/sasstools/sass-li
 
 [↑ rules list](#table-of-contents)
 
-`@warn` statements are disallowed to be used.
+Use `hyphenatedlowercase` convention for placeholder names.
+Leading underscore is allowed.
 
 _sass-lint rule - [`placeholder-name-format`](https://github.com/sasstools/sass-lint/blob/master/docs/rules/placeholder-name-format.md)_
 
@@ -2068,11 +2023,11 @@ _sass-lint rule - [`placeholder-name-format`](https://github.com/sasstools/sass-
 // --------------------------------
 
 %hyphenated-lowercase {
-	content: '';
+	content: "";
 }
 
 %_leading-underscore {
-	content: '';
+	content: "";
 }
 
 .foo {
@@ -2084,11 +2039,11 @@ _sass-lint rule - [`placeholder-name-format`](https://github.com/sasstools/sass-
 // --------------------------------
 
 %HYPHENATED-UPPERCASE {
-  content: '';
+  content: "";
 }
 
 %_camelCaseWithLeadingUnderscore {
-  content: '';
+  content: "";
 }
 
 .foo {
@@ -2123,7 +2078,7 @@ property-units:
     - em
     - rem
     - px
-    - '%'
+    - "%"
     - ms
     - s
     - deg
@@ -2194,11 +2149,11 @@ _sass-lint rule - [`pseudo-element`](https://github.com/sasstools/sass-lint/blob
 
 .foo {
 	&::before {
-		content: 'bar';
+		content: "bar";
 	}
 
 	&::after {
-		content: 'baz';
+		content: "baz";
 	}
 
 	p {
@@ -2213,7 +2168,7 @@ _sass-lint rule - [`pseudo-element`](https://github.com/sasstools/sass-lint/blob
 	}
 
 	&:hover {
-		content: 'bar';
+		content: "bar";
 	}
 }
 
@@ -2222,11 +2177,11 @@ _sass-lint rule - [`pseudo-element`](https://github.com/sasstools/sass-lint/blob
 
 .foo {
 	&:before {
-		content: 'bar';
+		content: "bar";
 	}
 
 	&:after {
-		content: 'baz';
+		content: "baz";
 	}
 
 	p {
@@ -2241,7 +2196,7 @@ _sass-lint rule - [`pseudo-element`](https://github.com/sasstools/sass-lint/blob
 	}
 
 	&::hover {
-		content: 'bar';
+		content: "bar";
 	}
 }
 
@@ -2253,20 +2208,26 @@ _sass-lint rule - [`pseudo-element`](https://github.com/sasstools/sass-lint/blob
 
 [↑ rules list](#table-of-contents)
 
-Use single quotes (`''`) style.
+Use single quotes (`""`) style.
 
 _sass-lint rule - [`quotes`](https://github.com/sasstools/sass-lint/blob/master/docs/rules/quotes.md)_
+
+**In version 4.x - rule was changed from single to double quotes**  
+Reasons of changing:
+
+- Double quotes are more common for working with markup and inline styles.
+- Most editors have built-in tools with code generation based on double quotes
 
 ```scss
 // ✓ ok
 // --------------------------------
 
 .foo {
-	content: 'bar';
+	content: "bar";
 }
 
 span {
-	&[lang='pt'] {
+	&[lang="pt"] {
 		text-decoration: underline;
 	}
 }
@@ -2340,14 +2301,14 @@ _sass-lint rule - [`single-line-per-selector`](https://github.com/sasstools/sass
 
 .foo,
 .bar {
-	content: 'baz';
+	content: "baz";
 }
 
 // ✗ avoid
 // --------------------------------
 
 .foo, .bar {
-	content: 'baz';
+	content: "baz";
 }
 
 ```
@@ -2398,14 +2359,14 @@ _sass-lint rule - [`space-after-colon`](https://github.com/sasstools/sass-lint/b
 // --------------------------------
 
 .foo {
-	content: 'bar';
+	content: "bar";
 }
 
 // ✗ avoid
 // --------------------------------
 
 .foo {
-	content:'bar';
+	content:"bar";
 }
 
 ```
@@ -2425,7 +2386,7 @@ _sass-lint rule - [`space-after-comma`](https://github.com/sasstools/sass-lint/b
 // --------------------------------
 
 .foo {
-	@include baz('foo', 'bar');
+	@include baz("foo", "bar");
 
 	box-shadow: 1px 1px $black, 1px 1px $black;
 }
@@ -2434,7 +2395,7 @@ _sass-lint rule - [`space-after-comma`](https://github.com/sasstools/sass-lint/b
 // --------------------------------
 
 .foo {
-	@include baz('foo','bar');
+	@include baz("foo","bar");
 
 	box-shadow: 1px 1px $black,1px 1px $black;
 }
@@ -2463,7 +2424,7 @@ $foo: 1;
 $bar: 3;
 
 .bar {
-	margin: $foo + $bar + 'px';
+	margin: $foo + $bar + "px";
 }
 
 $foo: 1 + 1;
@@ -2488,7 +2449,7 @@ $foo: 1;
 $bar: 3;
 
 .bar {
-	margin: $foo+$bar+'px';
+	margin: $foo+$bar+"px";
 }
 
 $foo: 1+1;
@@ -2560,15 +2521,15 @@ _sass-lint rule - [`lorem`](https://github.com/sasstools/sass-lint/blob/master/d
 // --------------------------------
 
 .foo {
-	content: 'bar';
+	content: "bar";
 
 	@include breakpoint() {
-		content: 'baz';
+		content: "baz";
 	}
 }
 
 @mixin foo() {
-	content: 'bar';
+	content: "bar";
 }
 
 
@@ -2576,15 +2537,15 @@ _sass-lint rule - [`lorem`](https://github.com/sasstools/sass-lint/blob/master/d
 // --------------------------------
 
 .foo{
-	content: 'bar';
+	content: "bar";
 
 	@include breakpoint(){
-		content: 'baz';
+		content: "baz";
 	}
 }
 
 @mixin foo(){
-	content: 'bar';
+	content: "bar";
 }
 
 ```
@@ -2604,14 +2565,14 @@ _sass-lint rule - [`space-before-colon`](https://github.com/sasstools/sass-lint/
 // --------------------------------
 
 .foo {
-	content: 'bar';
+	content: "bar";
 }
 
 // ✗ avoid
 // --------------------------------
 
 .foo {
-	content :'bar';
+	content :"bar";
 }
 
 ```
@@ -2640,8 +2601,8 @@ _sass-lint rule - [`space-between-parens`](https://github.com/sasstools/sass-lin
 }
 
 .foo {
-	@include bar('Hello');
-	content: foo('bar');
+	@include bar("Hello");
+	content: foo("bar");
 	width: calc(100% - 10px);
 }
 
@@ -2657,8 +2618,8 @@ _sass-lint rule - [`space-between-parens`](https://github.com/sasstools/sass-lin
 }
 
 .foo {
-	@include bar( 'Hello' );
-	content: foo( 'bar');
+	@include bar( "Hello" );
+	content: foo( "bar");
 	width: calc( 100% - 10px);
 }
 
@@ -2670,7 +2631,7 @@ _sass-lint rule - [`space-between-parens`](https://github.com/sasstools/sass-lin
 
 [↑ rules list](#table-of-contents)
 
-`@warn` statements are disallowed to be used.
+Last declaration in a block should include a semicolon
 
 _sass-lint rule - [`trailing-semicolon`](https://github.com/sasstools/sass-lint/blob/master/docs/rules/trailing-semicolon.md)_
 
@@ -2679,11 +2640,11 @@ _sass-lint rule - [`trailing-semicolon`](https://github.com/sasstools/sass-lint/
 // --------------------------------
 
 .foo {
-	content: 'bar';
+	content: "bar";
 	color: $red;
 
 	.waldo {
-		content: 'where';
+		content: "where";
 	}
 }
 
@@ -2691,11 +2652,11 @@ _sass-lint rule - [`trailing-semicolon`](https://github.com/sasstools/sass-lint/
 // --------------------------------
 
 .foo {
-	content: 'bar';
+	content: "bar";
 	color: $red
 
 	.waldo {
-		content: 'where'
+		content: "where"
 	}
 }
 
@@ -2707,24 +2668,39 @@ _sass-lint rule - [`trailing-semicolon`](https://github.com/sasstools/sass-lint/
 
 [↑ rules list](#table-of-contents)
 
-`@warn` statements are disallowed to be used.
+Rule is disabled.  
+**NOTE!** In accordance with the "[Quotes](#quotes)" rule - single quotes are disallowed.
 
 _sass-lint rule - [`url-quotes`](https://github.com/sasstools/sass-lint/blob/master/docs/rules/url-quotes.md)_
+
+**In version 4.x - the rule was changed from the error state to ignoring**  
+Reasons of changing:
+
+The W3C says quotes are optional, all three of your ways are legal.
+
+Opening and closing quote just need to be the same character.
+
+If you have special characters in your URL, you should use quotes or escape the characters (see below).
+
+[Syntax and basic data types](http://www.w3.org/TR/CSS2/syndata.html#value-def-uri)
+
+> The format of a URI value is 'url(' followed by optional white space followed by an optional single quote (') or double quote (") character followed by the URI itself, followed by an optional single quote (') or double quote (") character followed by optional white space followed by ')'. The two quote characters must be the same.
+
+Escaping special characters:
+
+> Some characters appearing in an unquoted URI, such as parentheses, white space characters, single quotes (') and double quotes ("), must be escaped with a backslash so that the resulting URI value is a URI token: '\(', '\)'.
 
 ```scss
 // ✓ ok
 // --------------------------------
 
 .foo {
-	background-image: url('foo.png');
+	background-image: url("foo.png");
 }
 
 .qux {
-	background-image: url('bar/' + $foo);
+	background-image: url("bar/" + $foo);
 }
-
-// ✗ avoid
-// --------------------------------
 
 .bar {
 	background-image: url(foo.png);
